@@ -22,7 +22,7 @@ export function SectionHeading({
       {eyebrow && (
         <p className="mb-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-teal">{eyebrow}</p>
       )}
-      <Heading className="text-balance text-[31px] font-bold leading-[1.08] text-fg sm:text-[42px]">{title}</Heading>
+      <Heading className="text-balance text-section font-bold text-fg">{title}</Heading>
       {description && (
         <p className="mt-4 text-pretty text-[16px] leading-relaxed text-muted sm:text-[17px]">{description}</p>
       )}

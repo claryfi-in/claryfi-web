@@ -68,7 +68,7 @@ export function CityPage({ city, others }: { city: City; others: City[] }) {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
               <div>
                 <Reveal>
-                  <h2 className="text-[27px] font-bold leading-tight text-fg sm:text-[32px]">
+                  <h2 className="text-subhead font-bold text-fg">
                     What career guidance in {city.name} usually comes down to
                   </h2>
                   <p className="mt-4 text-[15.5px] leading-relaxed text-muted">{city.text}</p>

@@ -19,7 +19,7 @@ export function Booking() {
           <div>
             <Reveal>
               <p className="mb-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-teal">{booking.eyebrow}</p>
-              <h2 className="text-balance text-[31px] font-bold leading-[1.08] text-fg sm:text-[40px]">
+              <h2 className="text-balance text-section font-bold text-fg">
                 {booking.title}
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-muted">{booking.description}</p>

@@ -82,7 +82,7 @@ export function Kerala() {
         <section className="border-t border-line py-16">
           <Container>
             <Reveal className="max-w-[720px]">
-              <h2 className="text-[26px] font-bold leading-tight text-fg sm:text-[30px]">
+              <h2 className="text-subhead font-bold text-fg">
                 Why families in Kerala end up paying twice for career advice
               </h2>
               <div className="mt-4 flex flex-col gap-3 text-[15px] leading-relaxed text-muted">

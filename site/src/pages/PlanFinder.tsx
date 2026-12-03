@@ -106,7 +106,7 @@ export function PlanFinder() {
                       />
                     </div>
 
-                    <h2 className="mt-6 text-[22px] font-bold leading-snug text-fg sm:text-[26px]">
+                    <h2 className="mt-6 text-heading font-bold leading-snug text-fg">
                       {question.question}
                     </h2>
 
@@ -146,7 +146,7 @@ export function PlanFinder() {
                     <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-teal-dark">
                       Your recommendation
                     </p>
-                    <h2 className="mt-2 font-display text-[26px] font-extrabold leading-tight text-fg sm:text-[32px]">
+                    <h2 className="mt-2 font-display text-subhead font-extrabold leading-tight text-fg">
                       {planFinder.results[result].title}
                     </h2>
                     <p className="mt-3 text-[15px] leading-relaxed text-muted">{planFinder.results[result].reason}</p>

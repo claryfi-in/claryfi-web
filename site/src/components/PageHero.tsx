@@ -26,7 +26,7 @@ export function PageHero({
         {breadcrumb && <div className="mb-5 text-[12.5px] font-medium text-muted">{breadcrumb}</div>}
         <div className="max-w-[720px]">
           <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-teal">{eyebrow}</p>
-          <h1 className="mt-3 text-balance text-[33px] font-extrabold leading-[1.05] text-fg sm:text-[46px]">
+          <h1 className="mt-3 text-balance text-title font-extrabold text-fg">
             {title}
           </h1>
           <p className="mt-4 text-pretty text-[16px] leading-relaxed text-muted sm:text-[17.5px]">{description}</p>

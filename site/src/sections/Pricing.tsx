@@ -107,9 +107,93 @@ export function Pricing() {
 
         {/* Comparison */}
         <Reveal className="mt-14">
-          <h3 className="text-[19px] font-bold text-fg">{pricing.compare.title}</h3>
-          <p className="mt-2 text-[12px] text-faint sm:hidden">Swipe the table sideways to compare all three plans →</p>
-          <div className="mt-4 overflow-x-auto rounded-card bg-surface-2 shadow-soft [scrollbar-width:thin]">
+          <h3 className="text-heading font-bold text-fg">{pricing.compare.title}</h3>
+
+          {/* Phones: one card per plan, so nothing is hidden off-screen. */}
+          <div className="mt-4 grid grid-cols-1 gap-3 md:hidden">
+            {pricing.tiers.map((tier, tierIndex) => (
+              <article
+                key={tier.name}
+                className={cx(
+                  'depth rounded-card p-5 shadow-soft',
+                  tier.popular ? 'bg-navy text-white' : 'bg-surface-2 text-fg',
+                )}
+              >
+                <header className="flex items-baseline justify-between gap-3">
+                  <h4 className="font-display text-[17px] font-bold">{tier.name}</h4>
+                  <span
+                    className={cx(
+                      'shrink-0 font-display text-[19px] font-extrabold tabular-nums',
+                      tier.popular ? 'text-white' : 'text-teal-dark',
+                    )}
+                  >
+                    {priceLabel(tier.price)}
+                  </span>
+                </header>
+                <div className="mt-4 flex flex-col gap-4">
+                  {pricing.compare.groups.map((group) => (
+                    <div
+                      key={group.title}
+                      className={cx('border-t pt-3', tier.popular ? 'border-white/12' : 'border-line')}
+                    >
+                      <p
+                        className={cx(
+                          'text-[10.5px] font-semibold uppercase tracking-[0.14em]',
+                          tier.popular ? 'text-white/55' : 'text-muted',
+                        )}
+                      >
+                        {group.title}
+                      </p>
+                      <dl className="mt-2 flex flex-col gap-1.5">
+                        {group.rows.map((row) => {
+                          const value = row.values[tierIndex]
+                          return (
+                            <div key={row.label} className="flex items-start justify-between gap-4">
+                              <dt
+                                className={cx(
+                                  'text-[13px] leading-snug',
+                                  tier.popular ? 'text-white/70' : 'text-muted',
+                                )}
+                              >
+                                {row.label}
+                              </dt>
+                              <dd
+                                className={cx(
+                                  'shrink-0 text-right text-[13px] font-medium',
+                                  tier.popular ? 'text-white' : 'text-fg',
+                                )}
+                              >
+                                {typeof value === 'boolean' ? (
+                                  value ? (
+                                    <Check
+                                      className={cx('size-4', tier.popular ? 'text-[#4ecdc4]' : 'text-teal')}
+                                      strokeWidth={2.8}
+                                      aria-label="Included"
+                                    />
+                                  ) : (
+                                    <Minus
+                                      className={cx('size-4', tier.popular ? 'text-white/40' : 'text-faint/60')}
+                                      strokeWidth={2.8}
+                                      aria-label="Not included"
+                                    />
+                                  )
+                                ) : (
+                                  value
+                                )}
+                              </dd>
+                            </div>
+                          )
+                        })}
+                      </dl>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Tablet and up: the same data as a comparison table. */}
+          <div className="mt-4 hidden overflow-x-auto rounded-card bg-surface-2 shadow-soft [scrollbar-width:thin] md:block">
             <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-line">

@@ -22,7 +22,7 @@ export function Cta() {
               }}
             />
             <div className="relative mx-auto max-w-[620px]">
-              <h2 className="text-balance font-display text-[30px] font-extrabold leading-[1.06] text-white sm:text-[44px]">
+              <h2 className="text-balance font-display text-title font-extrabold text-white">
                 {cta.title}
               </h2>
               <p className="mx-auto mt-4 max-w-[560px] text-pretty text-[15px] leading-relaxed text-white/70 sm:text-[16.5px]">

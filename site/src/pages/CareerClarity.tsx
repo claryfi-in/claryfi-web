@@ -86,7 +86,7 @@ export function CareerClarity() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
               <div>
                 <Reveal>
-                  <h2 className="text-[27px] font-bold leading-tight text-fg sm:text-[32px]">What you get in 45 minutes</h2>
+                  <h2 className="text-subhead font-bold text-fg">What you get in 45 minutes</h2>
                   <ul className="mt-6 flex flex-col gap-3">
                     {included.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-[14.5px] leading-relaxed text-fg">
@@ -123,7 +123,7 @@ export function CareerClarity() {
 
               <Reveal delay={0.06}>
                 <div id="book" className="depth scroll-mt-28 rounded-card bg-surface-2 p-6 shadow-card sm:p-8">
-                  <h2 className="font-display text-[20px] font-bold text-fg">Request the ₹99 session</h2>
+                  <h2 className="font-display text-heading font-bold text-fg">Request the ₹99 session</h2>
                   <p className="mb-6 mt-1 text-[13px] text-muted">Nothing is charged until your slot is confirmed.</p>
                   <BookingForm presetPlan={presetPlan()} />
                 </div>

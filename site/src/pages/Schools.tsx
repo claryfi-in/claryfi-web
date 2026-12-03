@@ -47,7 +47,7 @@ export function Schools() {
 
         <section className="border-t border-line bg-surface/60 py-16 sm:py-20">
           <Container>
-            <h2 className="text-[26px] font-bold leading-tight text-fg sm:text-[30px]">
+            <h2 className="text-subhead font-bold text-fg">
               Four formats, all run in Malayalam or English
             </h2>
             <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -66,7 +66,7 @@ export function Schools() {
 
             <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
               <div>
-                <h2 className="text-[24px] font-bold leading-tight text-fg">How a programme is set up</h2>
+                <h2 className="text-heading font-bold leading-tight text-fg">How a programme is set up</h2>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-muted">
                   Nothing is confirmed until the date, the format and the fee are in writing. Most programmes are
                   scheduled one to three weeks ahead, and the counsellor reads the group's stream mix before the

@@ -49,7 +49,7 @@ export function Guide({ guide }: { guide: GuideType }) {
 
                 {guide.sections.map((section) => (
                   <div key={section.heading} className="mt-9">
-                    <h2 className="text-[23px] font-bold leading-snug text-fg sm:text-[26px]">{section.heading}</h2>
+                    <h2 className="text-heading font-bold leading-snug text-fg">{section.heading}</h2>
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph} className="mt-3 text-[15.5px] leading-relaxed text-muted">
                         {paragraph}
@@ -83,7 +83,7 @@ export function Guide({ guide }: { guide: GuideType }) {
                 </div>
 
                 <div className="mt-10 rounded-card bg-navy p-6 text-white sm:p-8">
-                  <h2 className="font-display text-[22px] font-bold leading-tight sm:text-[26px]">
+                  <h2 className="font-display text-heading font-bold leading-tight">
                     Want this checked against your own marks and budget?
                   </h2>
                   <p className="mt-2 text-[14.5px] leading-relaxed text-white/70">

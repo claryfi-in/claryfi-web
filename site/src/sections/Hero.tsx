@@ -39,7 +39,7 @@ export function Hero() {
               initial={initialState({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.08, ease }}
-              className="mt-5 text-balance text-[33px] font-extrabold leading-[1.05] text-fg min-[400px]:text-[38px] min-[400px]:leading-[1.03] sm:text-[56px] sm:leading-[1.02] lg:text-[62px]"
+              className="mt-5 text-balance text-hero font-extrabold text-fg"
             >
               {line1}
               <br />
