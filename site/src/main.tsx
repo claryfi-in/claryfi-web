@@ -1,7 +1,4 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-
-import { App } from './App'
+import { mountApp } from './App'
 import { flushPendingLeads } from './lib/leads'
 import { installAnalytics } from './lib/analytics'
 import './styles.css'
@@ -10,9 +7,5 @@ import './styles.css'
 installAnalytics()
 // Retry any lead that could not reach the endpoint last time.
 void flushPendingLeads()
-
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Fetch the current route's chunk, then take over the prerendered markup.
+void mountApp()

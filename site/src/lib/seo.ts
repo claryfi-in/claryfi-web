@@ -1,5 +1,8 @@
 import { cities, cityFaqs, faq, founder, pricing, schools, site } from '../content'
 import { findGuide, guides } from '../content-guides'
+import { normalizePath } from './path'
+
+export { normalizePath }
 
 // One source of truth for per-route SEO. The Worker uses this to write the
 // <title>, meta description, canonical, social image and JSON-LD into the
@@ -109,11 +112,6 @@ const breadcrumb = (trail: { name: string; path: string }[]) => ({
     item: `${site.url}${item.path}`,
   })),
 })
-
-export function normalizePath(pathname: string): string {
-  const trimmed = pathname.replace(/\/+$/, '').replace(/\.html$/, '')
-  return trimmed === '' ? '/' : trimmed
-}
 
 export function findCity(pathname: string) {
   const clean = normalizePath(pathname).replace(/^\//, '')
