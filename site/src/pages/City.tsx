@@ -65,7 +65,7 @@ export function CityPage({ city, others }: { city: City; others: City[] }) {
 
         <section className="border-t border-line bg-surface/60 py-16 sm:py-20">
           <Container>
-            <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
               <div>
                 <Reveal>
                   <h2 className="text-[27px] font-bold leading-tight text-fg sm:text-[32px]">
@@ -78,7 +78,7 @@ export function CityPage({ city, others }: { city: City; others: City[] }) {
                   </p>
                 </Reveal>
 
-                <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {audiences.map((audience, i) => (
                     <Reveal key={audience.title} delay={i * 0.07}>
                       <div className="depth h-full rounded-card-sm bg-surface-2 p-5 shadow-soft">

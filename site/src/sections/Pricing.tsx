@@ -108,6 +108,7 @@ export function Pricing() {
         {/* Comparison */}
         <Reveal className="mt-14">
           <h3 className="text-[19px] font-bold text-fg">{pricing.compare.title}</h3>
+          <p className="mt-2 text-[12px] text-faint sm:hidden">Swipe the table sideways to compare all three plans →</p>
           <div className="mt-4 overflow-x-auto rounded-card bg-surface-2 shadow-soft [scrollbar-width:thin]">
             <table className="w-full min-w-[560px] border-collapse text-left">
               <thead>

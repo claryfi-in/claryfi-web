@@ -20,7 +20,7 @@ export function Services() {
       <Container>
         <SectionHeading eyebrow={services.eyebrow} title={services.title} description={services.description} />
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {services.items.map((item, i) => (
             <Reveal key={item.key} delay={(i % 3) * 0.08} className={cx(item.span === 2 && 'md:col-span-2')}>
               <article className="depth group relative flex h-full flex-col overflow-hidden rounded-card bg-surface-2 shadow-soft transition-shadow duration-300 hover:shadow-card">

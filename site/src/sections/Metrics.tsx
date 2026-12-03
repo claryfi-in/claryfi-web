@@ -31,7 +31,7 @@ export function Metrics() {
   return (
     <section className="py-16 sm:py-20">
       <Container>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        <dl className="grid grid-cols-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           {metrics.map((m, i) => (
             <Reveal key={m.label} delay={i * 0.07}>
               <div className="flex flex-col gap-2 border-l border-line pl-5 md:items-start">

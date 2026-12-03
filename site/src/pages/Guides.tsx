@@ -29,7 +29,7 @@ export function Guides() {
 
         <section className="border-t border-line bg-surface/60 py-16 sm:py-20">
           <Container>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {guides.map((guide, index) => (
                 <Reveal key={guide.slug} delay={index * 0.07}>
                   <a

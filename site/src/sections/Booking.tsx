@@ -15,7 +15,7 @@ export function Booking() {
   return (
     <section id="book" className="scroll-mt-24 border-t border-line bg-surface/60 py-20 sm:py-28">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <div>
             <Reveal>
               <p className="mb-3.5 text-[12px] font-semibold uppercase tracking-[0.2em] text-teal">{booking.eyebrow}</p>

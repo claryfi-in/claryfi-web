@@ -8,7 +8,7 @@ export function Steps() {
     <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
         <SectionHeading eyebrow={steps.eyebrow} title={steps.title} description={steps.description} />
-        <ol className="relative mt-14 grid gap-4 md:grid-cols-3">
+        <ol className="relative mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
           <div
             aria-hidden
             className="absolute left-[16%] right-[16%] top-7 hidden h-px bg-gradient-to-r from-transparent via-line-strong to-transparent md:block"

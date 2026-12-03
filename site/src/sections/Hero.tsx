@@ -39,7 +39,7 @@ export function Hero() {
               initial={initialState({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.08, ease }}
-              className="mt-5 text-balance text-[38px] font-extrabold leading-[1.03] text-fg sm:text-[56px] sm:leading-[1.02] lg:text-[62px]"
+              className="mt-5 text-balance text-[33px] font-extrabold leading-[1.05] text-fg min-[400px]:text-[38px] min-[400px]:leading-[1.03] sm:text-[56px] sm:leading-[1.02] lg:text-[62px]"
             >
               {line1}
               <br />
@@ -62,7 +62,7 @@ export function Hero() {
               initial={initialState({ opacity: 0, y: 16 })}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.16, ease }}
-              className="mt-6 max-w-xl text-pretty text-[16.5px] leading-relaxed text-muted sm:text-[18px]"
+              className="mt-6 max-w-xl text-pretty text-[15.5px] leading-relaxed text-muted min-[400px]:text-[16.5px] sm:text-[18px]"
             >
               {hero.description}
             </motion.p>
@@ -95,7 +95,7 @@ export function Hero() {
               initial={initialState({ opacity: 0 })}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.9, delay: 0.5 }}
-              className="mt-9 flex gap-10 border-t border-line pt-6"
+              className="mt-9 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6"
             >
               {hero.stats.map((stat) => (
                 <div key={stat.label}>

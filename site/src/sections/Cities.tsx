@@ -11,7 +11,7 @@ export function Cities() {
       <Container>
         <SectionHeading eyebrow={cities.eyebrow} title={cities.title} description={cities.description} />
 
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {cities.items.map((city, i) => (
             <Reveal key={city.slug} delay={(i % 3) * 0.06}>
               <a

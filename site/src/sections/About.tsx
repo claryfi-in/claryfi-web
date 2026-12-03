@@ -16,7 +16,7 @@ export function About() {
   return (
     <section id="about" className="scroll-mt-24 py-20 sm:py-28">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow={about.eyebrow} title={about.title} description={about.description} align="left" />
             <Reveal delay={0.1} className="mt-8">

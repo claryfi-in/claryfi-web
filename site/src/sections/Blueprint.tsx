@@ -17,7 +17,7 @@ export function Blueprint() {
       <Container>
         <SectionHeading eyebrow={blueprint.eyebrow} title={blueprint.title} description={blueprint.description} />
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-12">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[340px_1fr] lg:gap-12">
           <Reveal>
             <ul className="flex flex-col gap-1.5">
               {blueprint.tabs.map((tab) => {

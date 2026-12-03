@@ -47,7 +47,7 @@ export function Malayalam() {
 
         <section lang="ml" className="border-t border-line bg-surface/60 py-16 sm:py-20">
           <Container>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {malayalam.sections.map((section, index) => (
                 <Reveal key={section.title} delay={index * 0.06}>
                   <div className="depth h-full rounded-card bg-surface-2 p-6 shadow-soft">
@@ -59,7 +59,7 @@ export function Malayalam() {
             </div>
 
             <Reveal delay={0.1}>
-              <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {pricing.tiers.map((tier) => (
                   <div key={tier.name} className="depth rounded-card bg-surface-2 p-5 shadow-soft">
                     <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-teal-dark" lang="en">

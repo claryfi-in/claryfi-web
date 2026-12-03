@@ -50,7 +50,7 @@ export function Schools() {
             <h2 className="text-[26px] font-bold leading-tight text-fg sm:text-[30px]">
               Four formats, all run in Malayalam or English
             </h2>
-            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {schools.formats.map((format, index) => (
                 <Reveal key={format.name} delay={index * 0.06}>
                   <div className="depth h-full rounded-card bg-surface-2 p-6 shadow-soft">
@@ -64,7 +64,7 @@ export function Schools() {
               ))}
             </div>
 
-            <div className="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr]">
               <div>
                 <h2 className="text-[24px] font-bold leading-tight text-fg">How a programme is set up</h2>
                 <p className="mt-3 text-[14.5px] leading-relaxed text-muted">

@@ -150,7 +150,7 @@ export function BookingForm({ presetPlan }: { presetPlan?: PlanId }) {
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="name">
             Full name
@@ -221,7 +221,7 @@ export function BookingForm({ presetPlan }: { presetPlan?: PlanId }) {
         )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="plan">
             Plan

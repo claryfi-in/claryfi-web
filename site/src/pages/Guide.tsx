@@ -43,7 +43,7 @@ export function Guide({ guide }: { guide: GuideType }) {
 
         <section className="border-t border-line bg-surface/60 py-16 sm:py-20">
           <Container>
-            <div className="mx-auto grid max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
+            <div className="mx-auto grid grid-cols-1 max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
               <article className="min-w-0">
                 <p className="text-[17px] leading-relaxed text-fg">{guide.intro}</p>
 

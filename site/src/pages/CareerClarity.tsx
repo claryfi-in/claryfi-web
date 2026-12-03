@@ -83,7 +83,7 @@ export function CareerClarity() {
 
         <section className="border-t border-line bg-surface/60 py-16 sm:py-20">
           <Container>
-            <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
               <div>
                 <Reveal>
                   <h2 className="text-[27px] font-bold leading-tight text-fg sm:text-[32px]">What you get in 45 minutes</h2>

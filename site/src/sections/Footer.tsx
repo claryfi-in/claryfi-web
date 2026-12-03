@@ -2,6 +2,11 @@ import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
 import { footer, site } from '../content'
 
+// Malayalam labels need lang="ml" so the right font face is picked; the regex
+// keeps that automatic for any label added later.
+const mlText = /[\u0D00-\u0D7F]/
+const langOf = (label: string) => (mlText.test(label) ? ('ml' as const) : undefined)
+
 // lucide v1 drops brand marks, so the three socials are drawn inline.
 const socials = [
   {
@@ -37,7 +42,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="grid size-9 place-items-center rounded-[11px] border border-line bg-surface-2 text-muted transition-colors hover:border-teal/30 hover:text-teal-dark"
+                  className="grid size-10 place-items-center rounded-[11px] border border-line bg-surface-2 text-muted transition-colors hover:border-teal/30 hover:text-teal-dark"
                 >
                   <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
                     <path d={social.path} />
@@ -46,10 +51,10 @@ export function Footer() {
               ))}
             </div>
             <div className="mt-5 flex flex-col gap-1 text-[13px] text-muted">
-              <a href={site.phoneHref} className="hover:text-fg">
+              <a href={site.phoneHref} className="py-0.5 hover:text-fg">
                 {site.phone}
               </a>
-              <a href={`mailto:${site.email}`} className="hover:text-fg">
+              <a href={`mailto:${site.email}`} className="py-0.5 hover:text-fg">
                 {site.email}
               </a>
             </div>
@@ -61,7 +66,11 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-[13.5px] text-muted transition-colors hover:text-fg">
+                    <a
+                      href={link.href}
+                      lang={langOf(link.label)}
+                      className="block py-1 text-[13.5px] text-muted transition-colors hover:text-fg"
+                    >
                       {link.label}
                     </a>
                   </li>
@@ -78,13 +87,13 @@ export function Footer() {
         <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="text-[12.5px] text-faint">{footer.legal}</p>
           <div className="flex items-center gap-4 text-[12.5px] text-faint">
-            <a href="/privacy" className="hover:text-fg">
+            <a href="/privacy" className="py-1 hover:text-fg">
               Privacy
             </a>
-            <a href="/terms" className="hover:text-fg">
+            <a href="/terms" className="py-1 hover:text-fg">
               Terms
             </a>
-            <a href="/sitemap.xml" className="hover:text-fg">
+            <a href="/sitemap.xml" className="py-1 hover:text-fg">
               Sitemap
             </a>
           </div>
