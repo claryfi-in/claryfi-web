@@ -1,6 +1,7 @@
 import { Container } from '../components/Container'
 import { Logo } from '../components/Logo'
 import { footer, site } from '../content'
+import { cx } from '../lib/cx'
 
 // Malayalam labels need lang="ml" so the right font face is picked; the regex
 // keeps that automatic for any label added later.
@@ -30,8 +31,10 @@ export function Footer() {
   return (
     <footer className="border-t border-line pb-12 pt-16">
       <Container>
-        <div className="grid gap-10 md:grid-cols-[1.5fr_repeat(3,1fr)]">
-          <div>
+        {/* Two link columns on phones keeps the footer from running three
+            screens long; the brand block spans both and widens at md. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-[1.5fr_repeat(3,1fr)] md:gap-10">
+          <div className="col-span-2 md:col-span-1">
             <Logo />
             <p className="mt-4 max-w-[280px] text-[13.5px] leading-relaxed text-muted">{footer.blurb}</p>
             <div className="mt-5 flex items-center gap-1.5">
@@ -69,7 +72,10 @@ export function Footer() {
                     <a
                       href={link.href}
                       lang={langOf(link.label)}
-                      className="block py-1 text-[13.5px] text-muted transition-colors hover:text-fg"
+                      className={cx(
+                        'block py-1 text-muted transition-colors hover:text-fg',
+                        langOf(link.label) ? 'py-0.5 text-[15px] font-medium' : 'text-[13.5px]',
+                      )}
                     >
                       {link.label}
                     </a>
