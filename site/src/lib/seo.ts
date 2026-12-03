@@ -1,14 +1,25 @@
-import { cities, cityFaqs, faq, pricing, site } from '../content'
+import { cities, cityFaqs, faq, founder, pricing, schools, site } from '../content'
+import { findGuide, guides } from '../content-guides'
 
 // One source of truth for per-route SEO. The Worker uses this to write the
-// <title>, meta description, canonical and JSON-LD into the served HTML, so
-// every URL ships correct head tags even before the app renders.
+// <title>, meta description, canonical, social image and JSON-LD into the
+// served HTML, so every URL ships correct head tags even before the app runs.
+// The prerender script and the sitemap both read the same route list.
 export type RouteMeta = {
   title: string
   description: string
   canonical: string
   jsonLd: unknown[]
   noindex?: boolean
+  ogImage?: string
+  ogImageAlt?: string
+}
+
+const OG = {
+  brand: `${site.url}/claryfi-brand.png`,
+  clarity: `${site.url}/og/clarity.jpg`,
+  city: `${site.url}/og/city.jpg`,
+  guide: `${site.url}/og/guide.jpg`,
 }
 
 const business = {
@@ -29,9 +40,32 @@ const business = {
     { '@type': 'State', name: 'Kerala' },
     ...cities.items.map((city) => ({ '@type': 'City', name: city.name })),
   ],
-  serviceType: ['Career Guidance', 'Career Counselling', 'Career Roadmap Planning', 'Skill Gap Analysis'],
+  serviceType: [
+    'Career Guidance',
+    'Career Counselling',
+    'Career Roadmap Planning',
+    'Skill Gap Analysis',
+    'School career guidance programmes',
+  ],
   sameAs: [site.linkedin, site.instagram, site.facebook],
 }
+
+// Only emitted once a real name, bio and credentials are in content.ts.
+const person =
+  founder.name && founder.bio
+    ? {
+        '@type': 'Person',
+        '@id': `${site.url}/#counsellor`,
+        name: founder.name,
+        jobTitle: founder.role,
+        description: founder.bio,
+        image: founder.photo || undefined,
+        knowsLanguage: ['ml', 'en'],
+        worksFor: { '@id': `${site.url}/#business` },
+        hasCredential: founder.credentials.length > 0 ? founder.credentials : undefined,
+        areaServed: { '@type': 'State', name: 'Kerala' },
+      }
+    : null
 
 const website = {
   '@type': 'WebSite',
@@ -54,6 +88,8 @@ const offerCatalog = {
     url: `${site.url}/career-clarity`,
   })),
 }
+
+const schoolFaq = schools.faq
 
 const faqLd = (items: { q: string; a: string }[]) => ({
   '@type': 'FAQPage',
@@ -84,20 +120,50 @@ export function findCity(pathname: string) {
   return cities.items.find((city) => city.slug === clean)
 }
 
+export function findGuidePath(pathname: string) {
+  const clean = normalizePath(pathname)
+  if (!clean.startsWith('/guides/')) return undefined
+  return findGuide(clean.slice('/guides/'.length))
+}
+
+// Every indexable URL, used by the sitemap generated at build time.
+export const sitemapRoutes: { path: string; priority: number; changefreq: string; lastmod: string }[] = [
+  { path: '/', priority: 1, changefreq: 'weekly', lastmod: '2026-12-03' },
+  { path: '/career-clarity', priority: 0.9, changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/plan-finder', priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/career-guidance-kerala', priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-03' },
+  ...cities.items.map((city) => ({ path: `/${city.slug}`, priority: 0.8, changefreq: 'monthly', lastmod: '2026-12-03' })),
+  { path: '/guides', priority: 0.7, changefreq: 'monthly', lastmod: '2026-12-03' },
+  ...guides.map((guide) => ({
+    path: `/guides/${guide.slug}`,
+    priority: 0.7,
+    changefreq: 'monthly',
+    lastmod: guide.updated,
+  })),
+  { path: '/malayalam', priority: 0.6, changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/schools', priority: 0.6, changefreq: 'monthly', lastmod: '2026-12-03' },
+  { path: '/privacy', priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-03' },
+  { path: '/terms', priority: 0.3, changefreq: 'yearly', lastmod: '2026-12-03' },
+]
+
 export function metaFor(pathname: string): RouteMeta {
   const path = normalizePath(pathname)
   const city = findCity(path)
+  const guide = findGuidePath(path)
 
   if (city) {
     return {
       title: `Career Guidance in ${city.name} | Online Career Counselling | ClaryFi`,
       description: `Online career counselling in ${city.name} for students, graduates and professionals. 1-on-1 sessions from ₹99, a written career roadmap and skill-gap planning. Book online.`,
       canonical: `${site.url}/${city.slug}`,
+      ogImage: OG.city,
+      ogImageAlt: `Career guidance in ${city.name}`,
       jsonLd: [
         {
           '@context': 'https://schema.org',
           '@graph': [
             { ...business, areaServed: [{ '@type': 'City', name: city.name }] },
+            ...(person ? [person] : []),
             {
               '@type': 'Service',
               name: `Career guidance in ${city.name}`,
@@ -118,6 +184,43 @@ export function metaFor(pathname: string): RouteMeta {
     }
   }
 
+  if (guide) {
+    return {
+      title: guide.title,
+      description: guide.description,
+      canonical: `${site.url}/guides/${guide.slug}`,
+      ogImage: OG.guide,
+      ogImageAlt: guide.h1,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Article',
+              headline: guide.h1,
+              description: guide.description,
+              datePublished: guide.updated,
+              dateModified: guide.updated,
+              inLanguage: 'en-IN',
+              mainEntityOfPage: `${site.url}/guides/${guide.slug}`,
+              author: founder.name
+                ? { '@type': 'Person', name: founder.name }
+                : { '@type': 'Organization', name: 'ClaryFi' },
+              publisher: { '@id': `${site.url}/#business` },
+              about: { '@type': 'Thing', name: 'Career guidance in Kerala' },
+            },
+            breadcrumb([
+              { name: 'Home', path: '/' },
+              { name: 'Guides', path: '/guides' },
+              { name: guide.h1, path: `/guides/${guide.slug}` },
+            ]),
+            faqLd(guide.faq),
+          ],
+        },
+      ],
+    }
+  }
+
   switch (path) {
     case '/':
       return {
@@ -128,7 +231,13 @@ export function metaFor(pathname: string): RouteMeta {
         jsonLd: [
           {
             '@context': 'https://schema.org',
-            '@graph': [business, website, { ...offerCatalog, '@type': 'OfferCatalog' }, faqLd(faq.items)],
+            '@graph': [
+              business,
+              ...(person ? [person] : []),
+              website,
+              offerCatalog,
+              faqLd(faq.items),
+            ],
           },
         ],
       }
@@ -138,11 +247,14 @@ export function metaFor(pathname: string): RouteMeta {
         description:
           'Book a 45-minute 1-on-1 career clarity session for ₹99. Personalised guidance and next steps for students, graduates and professionals in Kerala. Online, no commitment.',
         canonical: `${site.url}/career-clarity`,
+        ogImage: OG.clarity,
+        ogImageAlt: 'ClaryFi ₹99 career clarity session',
         jsonLd: [
           {
             '@context': 'https://schema.org',
             '@graph': [
               business,
+              ...(person ? [person] : []),
               {
                 '@type': 'Service',
                 name: 'Career Clarity Session',
@@ -156,6 +268,34 @@ export function metaFor(pathname: string): RouteMeta {
                 { name: 'Career Clarity Session', path: '/career-clarity' },
               ]),
               faqLd(faq.items.slice(0, 5)),
+            ],
+          },
+        ],
+      }
+    case '/plan-finder':
+      return {
+        title: 'Which Career Guidance Plan Fits You? | ClaryFi Plan Finder',
+        description:
+          'Answer five questions and get an honest recommendation between the ₹99 Career Clarity session, the ₹599 Blueprint and the ₹1,499 Career Launch programme.',
+        canonical: `${site.url}/plan-finder`,
+        ogImage: OG.clarity,
+        ogImageAlt: 'ClaryFi plan finder',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@graph': [
+              business,
+              {
+                '@type': 'WebPage',
+                name: 'ClaryFi plan finder',
+                url: `${site.url}/plan-finder`,
+                isPartOf: { '@id': `${site.url}/#website` },
+              },
+              breadcrumb([
+                { name: 'Home', path: '/' },
+                { name: 'Plan finder', path: '/plan-finder' },
+              ]),
+              offerCatalog,
             ],
           },
         ],
@@ -176,6 +316,92 @@ export function metaFor(pathname: string): RouteMeta {
                 { name: 'Career guidance in Kerala', path: '/career-guidance-kerala' },
               ]),
               faqLd(faq.items.slice(0, 5)),
+            ],
+          },
+        ],
+      }
+    case '/guides':
+      return {
+        title: 'Career Guides for Kerala Students & Graduates | ClaryFi',
+        description:
+          'Practical guides on Plus Two stream selection, the KEAM, NEET and CUET timeline, and what entry-level jobs in Kerala actually pay.',
+        canonical: `${site.url}/guides`,
+        ogImage: OG.guide,
+        ogImageAlt: 'ClaryFi career guides',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@graph': [
+              business,
+              breadcrumb([
+                { name: 'Home', path: '/' },
+                { name: 'Guides', path: '/guides' },
+              ]),
+              {
+                '@type': 'CollectionPage',
+                name: 'Career guides',
+                url: `${site.url}/guides`,
+                hasPart: guides.map((guide) => ({
+                  '@type': 'Article',
+                  headline: guide.h1,
+                  url: `${site.url}/guides/${guide.slug}`,
+                })),
+              },
+            ],
+          },
+        ],
+      }
+    case '/malayalam':
+      return {
+        title: 'കരിയർ ഗൈഡൻസ് മലയാളത്തിൽ | ClaryFi',
+        description:
+          'മക്കളുടെ കരിയർ തിരഞ്ഞെടുപ്പിന് മാതാപിതാക്കൾക്കുള്ള വ്യക്തമായ വിവരങ്ങൾ. ഓൺലൈൻ കരിയർ കൗൺസിലിംഗ്, ₹99 മുതൽ.',
+        canonical: `${site.url}/malayalam`,
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@graph': [
+              business,
+              {
+                '@type': 'WebPage',
+                name: 'കരിയർ ഗൈഡൻസ് — മാതാപിതാക്കൾക്ക്',
+                url: `${site.url}/malayalam`,
+                inLanguage: 'ml-IN',
+                isPartOf: { '@id': `${site.url}/#website` },
+              },
+              breadcrumb([
+                { name: 'Home', path: '/' },
+                { name: 'മലയാളം', path: '/malayalam' },
+              ]),
+            ],
+          },
+        ],
+      }
+    case '/schools':
+      return {
+        title: 'Career Guidance Programmes for Schools & Colleges in Kerala | ClaryFi',
+        description:
+          'Batch stream-guidance sessions, parent evenings, on-campus counselling days and placement readiness programmes for schools and colleges across Kerala.',
+        canonical: `${site.url}/schools`,
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@graph': [
+              business,
+              {
+                '@type': 'Service',
+                name: 'Career guidance programmes for schools and colleges',
+                provider: { '@id': `${site.url}/#business` },
+                areaServed: { '@type': 'State', name: 'Kerala' },
+                audience: { '@type': 'EducationalAudience', educationalRole: 'student' },
+                description:
+                  'Batch stream guidance, parent sessions, on-campus individual counselling and placement readiness for institutions in Kerala.',
+              },
+              breadcrumb([
+                { name: 'Home', path: '/' },
+                { name: 'For schools', path: '/schools' },
+              ]),
+              faqLd(schoolFaq),
             ],
           },
         ],

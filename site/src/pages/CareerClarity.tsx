@@ -32,6 +32,14 @@ const facts = [
   { icon: ShieldCheck, label: 'No job or admission promises' },
 ]
 
+// The plan finder links here with ?plan=blueprint, so the form opens on the
+// recommendation instead of always defaulting to the ₹99 session.
+function presetPlan(): 'clarity' | 'blueprint' | 'launch' | 'unsure' {
+  if (typeof window === 'undefined') return 'clarity'
+  const value = new URLSearchParams(window.location.search).get('plan')
+  return value === 'blueprint' || value === 'launch' || value === 'unsure' || value === 'clarity' ? value : 'clarity'
+}
+
 export function CareerClarity() {
   return (
     <>
@@ -117,7 +125,7 @@ export function CareerClarity() {
                 <div id="book" className="depth scroll-mt-28 rounded-card bg-surface-2 p-6 shadow-card sm:p-8">
                   <h2 className="font-display text-[20px] font-bold text-fg">Request the ₹99 session</h2>
                   <p className="mb-6 mt-1 text-[13px] text-muted">Nothing is charged until your slot is confirmed.</p>
-                  <BookingForm presetPlan="Career Clarity — ₹99" />
+                  <BookingForm presetPlan={presetPlan()} />
                 </div>
               </Reveal>
             </div>

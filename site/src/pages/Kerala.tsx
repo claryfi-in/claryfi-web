@@ -9,25 +9,26 @@ import { Footer } from '../sections/Footer'
 import { Nav } from '../sections/Nav'
 import { Pricing } from '../sections/Pricing'
 
-const districts = [
-  'Thiruvananthapuram',
-  'Kollam',
-  'Pathanamthitta',
-  'Alappuzha',
-  'Kottayam',
-  'Idukki',
-  'Ernakulam',
-  'Thrissur',
-  'Palakkad',
-  'Malappuram',
-  'Kozhikode',
-  'Wayanad',
-  'Kannur',
-  'Kasaragod',
+// Every district now has its own page, so this list links rather than labels.
+const districts: { name: string; slug: string }[] = [
+  { name: 'Thiruvananthapuram', slug: 'career-guidance-trivandrum' },
+  { name: 'Kollam', slug: 'career-guidance-kollam' },
+  { name: 'Pathanamthitta', slug: 'career-guidance-pathanamthitta' },
+  { name: 'Alappuzha', slug: 'career-guidance-alappuzha' },
+  { name: 'Kottayam', slug: 'career-guidance-kottayam' },
+  { name: 'Idukki', slug: 'career-guidance-idukki' },
+  { name: 'Ernakulam', slug: 'career-guidance-ernakulam' },
+  { name: 'Thrissur', slug: 'career-guidance-thrissur' },
+  { name: 'Palakkad', slug: 'career-guidance-palakkad' },
+  { name: 'Malappuram', slug: 'career-guidance-malappuram' },
+  { name: 'Kozhikode', slug: 'career-guidance-kozhikode' },
+  { name: 'Wayanad', slug: 'career-guidance-wayanad' },
+  { name: 'Kannur', slug: 'career-guidance-kannur' },
+  { name: 'Kasaragod', slug: 'career-guidance-kasaragod' },
 ]
 
 export function Kerala() {
-  const linked = new Set(cities.items.map((city) => city.name))
+  const published = new Set(cities.items.map((city) => city.slug))
 
   return (
     <>
@@ -50,28 +51,27 @@ export function Kerala() {
           <div className="mt-8">
             <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-faint">Districts we cover</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {districts.map((district) => {
-                const city = cities.items.find((item) => district.startsWith(item.name) || item.name.startsWith(district))
-                return city ? (
+              {districts.map((district) =>
+                published.has(district.slug) ? (
                   <a
-                    key={district}
-                    href={`/${city.slug}`}
+                    key={district.slug}
+                    href={`/${district.slug}`}
                     className="rounded-full border border-teal/25 bg-teal-tint/70 px-3 py-1.5 text-[12.5px] font-medium text-teal-dark transition-colors hover:border-teal/50"
                   >
-                    {district}
+                    {district.name}
                   </a>
                 ) : (
                   <span
-                    key={district}
+                    key={district.slug}
                     className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-[12.5px] font-medium text-muted"
                   >
-                    {district}
+                    {district.name}
                   </span>
-                )
-              })}
+                ),
+              )}
             </div>
             <p className="mt-3 text-[12.5px] text-faint">
-              {linked.size} district pages are written up in detail; every district can still book a session.
+              All 14 district pages are written up in detail, and every district can book a session.
             </p>
           </div>
         </PageHero>

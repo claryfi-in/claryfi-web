@@ -14,16 +14,32 @@ export const site = {
   linkedin: 'https://www.linkedin.com/company/claryfi-in/',
   instagram: 'https://www.instagram.com/claryfi.in',
   facebook: 'https://www.facebook.com/share/1CuvCgRKA2/?mibextid=wwXIfr',
-  // Existing lead endpoint (Google Apps Script writing to the ClaryFi sheet).
-  leadEndpoint:
-    'https://script.google.com/macros/s/AKfycbyiVLjizQO1y7sXVNmp6KLy7QuRXEqcOihhNBdCZDg-02udFLUia68ArtCwLkSmZKUyyA/exec',
+  // Lead delivery is configured at build time (VITE_LEAD_ENDPOINT); see
+  // src/lib/leads.ts. With no endpoint set, every request is handed to
+  // WhatsApp with the details prefilled, so nothing is lost.
+}
+
+// The counsellor block and Person schema only render once these are filled in.
+// Nothing is invented here on purpose: a professional profile has to be real.
+export const founder = {
+  name: '',
+  role: 'Career counsellor, ClaryFi',
+  photo: '',
+  bio: '',
+  credentials: [] as string[],
+}
+
+// Paste the Google Business Profile review link here to turn on the review
+// request CTA under the testimonials.
+export const reviews = {
+  googleUrl: '',
 }
 
 export const nav = {
   links: [
     { label: 'How it works', href: '/#how-it-works' },
-    { label: 'What you get', href: '/#blueprint' },
     { label: 'Pricing', href: '/#pricing' },
+    { label: 'Guides', href: '/guides' },
     { label: 'Kerala', href: '/#kerala' },
     { label: 'FAQs', href: '/#faq' },
   ],
@@ -374,6 +390,78 @@ export const cities = {
       industries: ['IT services and Technopark', 'Government and public sector', 'Research and space science', 'Higher education and academia'],
       areas: ['Trivandrum city', 'Technopark', 'Kazhakkoottam', 'Neyyattinkara', 'Attingal', 'Varkala'],
     },
+    {
+      slug: 'career-guidance-malappuram',
+      name: 'Malappuram',
+      short: 'Malappuram',
+      line: 'Counseling for students and families in Malappuram, Manjeri, Tirur and Perinthalmanna.',
+      text: 'Malappuram has one of the youngest populations in Kerala and one of the largest shares of families working in the Gulf. Both facts shape career decisions here: nursing, paramedical and Gulf-bound routes are chosen early, and the students who want something else — design, law, government exams, a startup — usually have nobody around them who has done it.',
+      industries: ['Nursing and paramedical routes', 'Gulf-bound careers and remittance planning', 'Education and teaching', 'Trade, retail and small manufacturing'],
+      areas: ['Malappuram town', 'Manjeri', 'Tirur', 'Perinthalmanna', 'Kottakkal', 'Nilambur'],
+    },
+    {
+      slug: 'career-guidance-palakkad',
+      name: 'Palakkad',
+      short: 'Palakkad',
+      line: 'Career guidance for Palakkad, Ottapalam, Chittur and the Tamil Nadu border belt.',
+      text: 'Palakkad’s students sit between two job markets: the state and central public sector units around Kanjikode, and the industrial belt across the border in Coimbatore and Pollachi. Diploma, ITI and polytechnic routes are common here, so the real question is usually whether a three-year diploma leads where a degree would, and what the bridge route costs.',
+      industries: ['Public sector and manufacturing units', 'Diploma, ITI and polytechnic routes', 'Agri-business and food processing', 'Cross-border roles in Coimbatore'],
+      areas: ['Palakkad town', 'Ottapalam', 'Chittur', 'Kanjikode', 'Shoranur', 'Mannarkkad'],
+    },
+    {
+      slug: 'career-guidance-kannur',
+      name: 'Kannur',
+      short: 'Kannur',
+      line: 'For students and professionals in Kannur, Thalassery, Payyanur and Mattannur.',
+      text: 'Kannur sends a steady stream of nurses, teachers and engineers to the Gulf while keeping a strong local base in handloom, defence institutions and tourism. Families here often already know the migration route well; the session is usually about choosing between going early with a mediocre qualification and staying two years longer with one that pays better abroad.',
+      industries: ['Nursing and healthcare abroad', 'Defence and central services', 'Handloom, textiles and export', 'Tourism and hospitality'],
+      areas: ['Kannur town', 'Thalassery', 'Payyanur', 'Mattannur', 'Taliparamba', 'Iritty'],
+    },
+    {
+      slug: 'career-guidance-alappuzha',
+      name: 'Alappuzha',
+      short: 'Alappuzha',
+      line: 'Career counselling in Alappuzha, Cherthala, Kayamkulam and Chengannur.',
+      text: 'Alappuzha’s economy runs on coir, fishing, houseboat tourism and a large healthcare workforce. School leavers here tend to move into nursing or hospitality on the strength of family example rather than a checked plan, and graduates often default to a coastal-city job in Kochi without comparing what a specialised route would have paid.',
+      industries: ['Nursing and allied health', 'Tourism, hospitality and houseboats', 'Coir and marine processing', 'Commuter roles in Kochi'],
+      areas: ['Alappuzha town', 'Cherthala', 'Kayamkulam', 'Chengannur', 'Mavelikara', 'Ambalapuzha'],
+    },
+    {
+      slug: 'career-guidance-pathanamthitta',
+      name: 'Pathanamthitta',
+      short: 'Pathanamthitta',
+      line: 'Sessions for Pathanamthitta, Thiruvalla, Adoor and Ranni.',
+      text: 'Pathanamthitta has the highest share of families with members abroad in Kerala, which makes study-abroad and nursing routes feel like the default rather than one option among several. That is fine when the budget and the profile support it; it is expensive when they do not, and nobody has run the numbers.',
+      industries: ['Study abroad and IELTS routes', 'Nursing and paramedical', 'Rubber and plantation economy', 'Education and healthcare services'],
+      areas: ['Pathanamthitta town', 'Thiruvalla', 'Adoor', 'Ranni', 'Pandalam', 'Kozhencherry'],
+    },
+    {
+      slug: 'career-guidance-idukki',
+      name: 'Idukki',
+      short: 'Idukki',
+      line: 'Online guidance for Idukki, Thodupuzha, Munnar and Kumily.',
+      text: 'Idukki’s local job market is small and seasonal — plantations, spices, tourism and hydel projects — so almost every serious career plan here is a migration plan. The useful work in a session is choosing the destination deliberately: which city, which course, which first job, and what the family budget looks like for the first two years away.',
+      industries: ['Plantation, spices and agri-tech', 'Tourism and hospitality', 'Hydel and infrastructure', 'Migration to Kochi, Bangalore and the Gulf'],
+      areas: ['Thodupuzha', 'Munnar', 'Kumily', 'Kattappana', 'Adimali', 'Painavu'],
+    },
+    {
+      slug: 'career-guidance-wayanad',
+      name: 'Wayanad',
+      short: 'Wayanad',
+      line: 'Career guidance for Wayanad, Kalpetta, Sulthan Bathery and Mananthavady.',
+      text: 'Wayanad combines a coffee-and-tourism economy with one of the highest shares of first-generation graduates in the state. Students here are often the first in the family to finish a degree, which means there is no one at home who has navigated a campus placement, a government exam or a move to Bangalore — and that is exactly the gap a session fills.',
+      industries: ['Coffee, pepper and agri-business', 'Tourism and homestays', 'Education and health services', 'Roles in Mysore, Bangalore and Kozhikode'],
+      areas: ['Kalpetta', 'Sulthan Bathery', 'Mananthavady', 'Vythiri', 'Pulpally', 'Meppadi'],
+    },
+    {
+      slug: 'career-guidance-kasaragod',
+      name: 'Kasaragod',
+      short: 'Kasaragod',
+      line: 'For students and professionals in Kasaragod, Kanhangad, Hosdurg and Manjeshwar.',
+      text: 'Kasaragod is the most multilingual district in Kerala, with Malayalam, Kannada and Tulu all in daily use and Mangalore an hour away. That opens a second job market most families never count: engineering, healthcare and logistics roles across the border, often at better entry pay than the same job in Kerala.',
+      industries: ['Roles across the border in Mangalore', 'Healthcare and nursing', 'Port, logistics and trade', 'Handloom and coir'],
+      areas: ['Kasaragod town', 'Kanhangad', 'Hosdurg', 'Manjeshwar', 'Uppala', 'Bekal'],
+    },
   ],
 }
 
@@ -476,18 +564,21 @@ export const footer = {
         { label: 'Ernakulam', href: '/career-guidance-ernakulam' },
         { label: 'Thrissur', href: '/career-guidance-thrissur' },
         { label: 'Kozhikode', href: '/career-guidance-kozhikode' },
+        { label: 'Malappuram', href: '/career-guidance-malappuram' },
+        { label: 'Kannur', href: '/career-guidance-kannur' },
         { label: 'Kottayam', href: '/career-guidance-kottayam' },
-        { label: 'Kollam', href: '/career-guidance-kollam' },
-        { label: 'Trivandrum', href: '/career-guidance-trivandrum' },
+        { label: 'All 14 districts', href: '/career-guidance-kerala' },
       ],
     },
     {
       title: 'Company',
       links: [
         { label: 'About ClaryFi', href: '/#about' },
-        { label: 'How it works', href: '/#how-it-works' },
+        { label: 'Guides', href: '/guides' },
+        { label: 'Plan finder', href: '/plan-finder' },
+        { label: 'For schools', href: '/schools' },
+        { label: 'മലയാളം', href: '/malayalam' },
         { label: 'FAQs', href: '/#faq' },
-        { label: 'Contact', href: '/#book' },
         { label: 'Privacy policy', href: '/privacy' },
         { label: 'Terms & conditions', href: '/terms' },
       ],
@@ -496,4 +587,177 @@ export const footer = {
   legal: `© ${new Date().getFullYear()} ClaryFi. Online career guidance and career counselling in Kerala.`,
   disclaimer:
     'ClaryFi provides career guidance and roadmap insights based on professional understanding and current market knowledge. We are consultants, not a placement agency. We do not guarantee employment, salary levels, admissions or any specific outcome.',
+}
+
+export type PlanKey = 'clarity' | 'blueprint' | 'launch'
+
+// Five questions, scored. The quiz exists because most people arrive knowing
+// they are confused, not which of the three plans fits that confusion.
+export const planFinder = {
+  eyebrow: 'Plan finder',
+  title: 'Which plan actually fits you?',
+  description:
+    'Five questions, about twenty seconds. You get a straight recommendation and the reason for it — not a sales pitch.',
+  questions: [
+    {
+      id: 'stage',
+      question: 'Where are you right now?',
+      options: [
+        { label: 'After 10th or 12th', scores: { clarity: 1, blueprint: 2, launch: 0 } },
+        { label: 'In college', scores: { clarity: 1, blueprint: 2, launch: 1 } },
+        { label: 'Graduated, looking for work', scores: { clarity: 1, blueprint: 2, launch: 2 } },
+        { label: 'Working, planning a change', scores: { clarity: 1, blueprint: 2, launch: 3 } },
+        { label: 'A parent booking for a student', scores: { clarity: 1, blueprint: 3, launch: 0 } },
+      ],
+    },
+    {
+      id: 'timeline',
+      question: 'How soon do you have to act?',
+      options: [
+        { label: 'This week — a form or a fee is waiting', scores: { clarity: 3, blueprint: 1, launch: 0 } },
+        { label: 'In the next one to three months', scores: { clarity: 1, blueprint: 3, launch: 1 } },
+        { label: 'Somewhere in the next year', scores: { clarity: 0, blueprint: 2, launch: 2 } },
+        { label: 'No deadline, I want it right', scores: { clarity: 1, blueprint: 2, launch: 2 } },
+      ],
+    },
+    {
+      id: 'options',
+      question: 'How many options are you weighing?',
+      options: [
+        { label: 'One decision, I just need a second opinion', scores: { clarity: 3, blueprint: 0, launch: 0 } },
+        { label: 'Two or three real options', scores: { clarity: 1, blueprint: 3, launch: 1 } },
+        { label: 'No idea — that is the problem', scores: { clarity: 1, blueprint: 2, launch: 0 } },
+        { label: 'I want a full switch plan', scores: { clarity: 0, blueprint: 1, launch: 3 } },
+      ],
+    },
+    {
+      id: 'need',
+      question: 'What would help you most?',
+      options: [
+        { label: 'One call and clear next steps', scores: { clarity: 3, blueprint: 0, launch: 0 } },
+        { label: 'A written roadmap and a skill gap', scores: { clarity: 0, blueprint: 3, launch: 1 } },
+        { label: 'Resume, interview and momentum', scores: { clarity: 0, blueprint: 1, launch: 3 } },
+        { label: 'An exam and scholarship shortlist', scores: { clarity: 1, blueprint: 3, launch: 0 } },
+      ],
+    },
+    {
+      id: 'budget',
+      question: 'What are you comfortable spending on guidance?',
+      options: [
+        { label: '₹99 to start with one call', scores: { clarity: 3, blueprint: 1, launch: 0 } },
+        { label: '₹599 for the full written plan', scores: { clarity: 0, blueprint: 3, launch: 1 } },
+        { label: '₹1,499 if it saves me months', scores: { clarity: 0, blueprint: 1, launch: 3 } },
+        { label: 'Price matters more than speed', scores: { clarity: 3, blueprint: 1, launch: 0 } },
+      ],
+    },
+  ],
+  results: {
+    clarity: {
+      title: 'Career Clarity — ₹99',
+      reason:
+        'You have one decision in front of you and a deadline attached to it. A single 45-minute session with a written next-step checklist is enough — you do not need a long programme.',
+    },
+    blueprint: {
+      title: 'Career Blueprint — ₹599',
+      reason:
+        'You are comparing more than one path and want the comparison in writing: the roadmap, the skill gap, the exam and scholarship shortlist, and a follow-up call to adjust it.',
+    },
+    launch: {
+      title: 'Career Launch — ₹1,499',
+      reason:
+        'The decision is made and the work is execution: resume, applications, interviews and a 90-day plan, with five sessions to keep momentum.',
+    },
+  },
+}
+
+export const malayalam = {
+  eyebrow: 'മലയാളം',
+  title: 'കരിയർ തീരുമാനങ്ങൾ, മാതാപിതാക്കൾക്ക് മനസ്സിലാകുന്ന ഭാഷയിൽ',
+  description:
+    'മക്കളുടെ കരിയർ തിരഞ്ഞെടുപ്പ് എങ്ങനെ എടുക്കണം എന്നതിനെക്കുറിച്ചുള്ള വ്യക്തമായ വിവരങ്ങൾ. ഓൺലൈൻ സെഷൻ, ₹99 മുതൽ.',
+  sections: [
+    {
+      title: 'എന്താണ് ക്ലാരിഫൈ?',
+      body: 'ഒരു കരിയർ കൗൺസിലറുമായുള്ള നേരിട്ടുള്ള ഓൺലൈൻ സംഭാഷണമാണ് ക്ലാരിഫൈ. മക്കളുടെ മാർക്ക്, വിഷയം, ബജറ്റ്, കുടുംബത്തിന്റെ പ്രതീക്ഷ എന്നിവ കണക്കിലെടുത്ത്, തിരഞ്ഞെടുക്കാവുന്ന വഴികൾ തമ്മിലുള്ള വ്യത്യാസം വ്യക്തമാക്കി ഒരു എഴുതിയ പ്ലാൻ നൽകുന്നു. ഏതെങ്കിലും കോളേജിൽ പ്രവേശനം ഉറപ്പാക്കുന്ന സംവിധാനമല്ല ഇത്.',
+    },
+    {
+      title: 'പ്ലസ് ടു കഴിഞ്ഞാൽ എന്ത്?',
+      body: 'സയൻസ്, കൊമേഴ്സ്, ഹ്യുമാനിറ്റീസ് എന്നിവയിൽ ഏതാണ് മക്കളുടെ കഴിവിന് ചേരുന്നത് എന്നതിനേക്കാൾ പ്രധാനമാണ്, ആ കോഴ്സ് കഴിഞ്ഞാൽ എന്ത് ജോലി കിട്ടും എന്നത്. ഓരോ വഴിക്കും ആവശ്യമായ പരീക്ഷ, ചെലവ്, സമയം എന്നിവ സെഷനിൽ വ്യക്തമാക്കുന്നു.',
+    },
+    {
+      title: 'പണം എവിടെ ചെലവാകുന്നു?',
+      body: '₹99 — 45 മിനിറ്റ് സെഷൻ. ₹599 — രണ്ട് സെഷനും എഴുതിയ കരിയർ റോഡ്മാപ്പും സ്കിൽ ഗ്യാപ്പ് വിശകലനവും. ₹1,499 — 90 ദിവസത്തിനുള്ളിൽ അഞ്ച് സെഷനുകൾ, റെസ്യൂമെ പരിശോധന, ഒരു മോക്ക് ഇന്റർവ്യൂ. സ്ലോട്ട് ഉറപ്പിച്ച ശേഷം മാത്രമാണ് പണം അടയ്ക്കുന്നത്.',
+    },
+    {
+      title: 'ഞങ്ങൾ എന്ത് ഉറപ്പ് നൽകുന്നില്ല?',
+      body: 'ജോലി, ശമ്പളം, പ്രവേശനം, പരീക്ഷാ വിജയം എന്നിവ ഞങ്ങൾ ഉറപ്പ് നൽകുന്നില്ല. വ്യക്തമായ തീരുമാനം എടുക്കാൻ സഹായിക്കുക മാത്രമാണ് ഞങ്ങളുടെ ജോലി — അത് തുറന്ന് പറയുന്നു.',
+    },
+  ],
+  faq: [
+    {
+      q: 'സെഷൻ മലയാളത്തിൽ ആകുമോ?',
+      a: 'അതെ. മാതാപിതാക്കൾക്കും വിദ്യാർത്ഥികൾക്കും സൗകര്യമുള്ള ഭാഷയിൽ — മലയാളത്തിലോ ഇംഗ്ലീഷിലോ — സംസാരിക്കാം. കുടുംബത്തോടൊപ്പം ഒരുമിച്ച് ചേരാം.',
+    },
+    {
+      q: 'എവിടെ നിന്നും ചേരാം?',
+      a: 'കേരളത്തിലെ എല്ലാ ജില്ലകളിൽ നിന്നും, അതുപോലെ ഗൾഫിലും മറ്റ് സംസ്ഥാനങ്ങളിലും നിന്നും ഓൺലൈനായി ചേരാം. ഫോൺ അല്ലെങ്കിൽ ലാപ്ടോപ് മതി.',
+    },
+    {
+      q: 'സമയം മാറ്റാമോ?',
+      a: '12 മണിക്കൂർ മുൻകൂട്ടി വാട്ട്സ്ആപ്പിൽ അറിയിച്ചാൽ സമയം മാറ്റാം, അധിക ചെലവില്ല.',
+    },
+  ],
+}
+
+export const schools = {
+  eyebrow: 'For schools and colleges',
+  title: 'Career guidance programmes for schools, colleges and PTAs',
+  description:
+    'One-to-one counselling for a single student works. A structured programme for a whole batch works better — because the parents, the teachers and the students hear the same thing on the same day.',
+  formats: [
+    {
+      name: 'Stream guidance for a batch',
+      detail: 'A 60-minute session for Plus Two students before stream and degree selection, run in Malayalam or English.',
+      note: 'Per batch, up to 60 students',
+    },
+    {
+      name: 'Parent evening',
+      detail: 'A session for parents on realistic expectations, cost of courses and what the local job market actually pays.',
+      note: 'Per session, with Q&A',
+    },
+    {
+      name: 'Individual counselling days',
+      detail: 'A counsellor available on campus for 1-on-1 slots, scheduled in advance and reported back to the placement cell.',
+      note: 'Per day, 8–10 students',
+    },
+    {
+      name: 'Placement readiness for final years',
+      detail: 'Resume review, mock interviews and a 90-day readiness plan for final-year batches.',
+      note: 'Per batch, 4 sessions',
+    },
+  ],
+  steps: [
+    { title: 'A short call', body: 'Fifteen minutes to understand the batch, the stream mix and what the school or college wants out of it.' },
+    { title: 'A written plan', body: 'Dates, format, group size and fees, sent in writing before anything is confirmed.' },
+    { title: 'The session', body: 'Delivered online or on campus across Kerala, in Malayalam or English, with a summary for the institution.' },
+    { title: 'A follow-up note', body: 'A short report on the common questions, so the placement cell knows what to address next.' },
+  ],
+  faq: [
+    {
+      q: 'How is this priced?',
+      a: 'Per batch or per day, quoted after a short call. Rates depend on the group size, the number of sessions and whether it is online or on campus. You get the quote in writing before confirming.',
+    },
+    {
+      q: 'Do you travel to the campus?',
+      a: 'Yes, within Kerala, for the on-campus formats. Online delivery is available for every format and is the usual choice for parent evenings.',
+    },
+    {
+      q: 'Is this the same as the individual sessions?',
+      a: 'The content overlaps, but a batch session cannot replace 1-on-1 counselling. Most institutions run a batch session first and then offer individual slots to the students who need them.',
+    },
+    {
+      q: 'Can you work with government schools?',
+      a: 'Yes. Programmes have been priced for both aided and government schools, and a reduced-rate format is available for government institutions on request.',
+    },
+  ],
 }
